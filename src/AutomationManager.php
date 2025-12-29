@@ -2,6 +2,8 @@
 
 namespace AutomationToolkit\Automation;
 
+use AutomationToolkit\Automation\Actions\ActionInterface;
+
 class AutomationManager {
     protected mixed $trigger = null;
     protected mixed $condition = null;
@@ -21,14 +23,35 @@ class AutomationManager {
         return $this;
     }
 
-    public function then(callable $action): self
+    // public function then(callable $action): self
+    public function then(ActionInterface $action): self
     {
         $this->actions[] = $action;
 
         return $this;
     }
 
+    protected function shouldRun(): bool
+    {
+        if ($this->condition === null) {
+            return true;
+        }
+
+        return (bool) call_user_func($this->condition, $this->trigger);
+    }
+
     public function run(): void
+    {
+        if (! $this->shouldRun()) {
+            return;
+        }
+
+        foreach ($this->actions as $action) {
+            call_user_func($action, $this->trigger);
+        }
+    }
+
+    /* public function run(): void
     {
         // 1. Check condition (if exists)
         if ($this->condition) {
@@ -43,6 +66,6 @@ class AutomationManager {
         foreach ($this->actions as $action) {
             call_user_func($action, $this->trigger);
         }
-    }
+    } */
 
 }
