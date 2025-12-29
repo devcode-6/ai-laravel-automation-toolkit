@@ -1,0 +1,21 @@
+{
+    "name" : "ai-laravel-automation-toolkit",
+    "description" : "AI-enabled automation engine for Laravel. A toolkit for automating tasks in Laravel using AI.",
+    "type" : "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4" : {
+            "AutomationToolkit\\Automation\\" : "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AutomationToolkit\\Automation\\AutomationToolkitServiceProvider"
+            ]
+        }
+    },
+    "require":{
+        "php": "^8.1"
+    }
+}
