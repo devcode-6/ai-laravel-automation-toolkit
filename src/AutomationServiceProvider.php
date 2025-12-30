@@ -12,6 +12,10 @@ class AutomationServiceProvider extends ServiceProvider {
     }
 
     public function boot(): void {
+        $this->publishes([
+            __DIR__ . '/../config/automation.php' => config_path('automation.php')
+        ], 'automation-config');
+        
         Event::listen('*', AutomationEventListener::class);
     }
 }
